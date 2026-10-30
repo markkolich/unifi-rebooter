@@ -31,7 +31,7 @@ import com.kolich.unifi.rebooter.components.config.UnifiRebooterConfig;
 import com.kolich.unifi.rebooter.components.freemarker.UnifiRebooterFreeMarkerContent;
 import curacao.annotations.Controller;
 import curacao.annotations.Injectable;
-import curacao.annotations.RequestMapping;
+import curacao.annotations.Route;
 import curacao.freemarker.entities.FreeMarkerContent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -51,7 +51,7 @@ public final class Index extends AbstractUnifiRebooterFreeMarkerController {
         deviceRebooterConfig_ = deviceRebooterConfig;
     }
 
-    @RequestMapping(value = "^/$")
+    @Route(value = "^/$")
     public FreeMarkerContent index() throws Exception {
         return UnifiRebooterFreeMarkerContent.newHtmlBuilder("templates/index.ftl")
                 .withAttr("devices", deviceRebooterConfig_.getDevicesToReboot())

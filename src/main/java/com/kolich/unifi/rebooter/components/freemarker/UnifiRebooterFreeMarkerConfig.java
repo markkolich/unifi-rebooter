@@ -26,11 +26,11 @@
 
 package com.kolich.unifi.rebooter.components.freemarker;
 
-import com.kolich.unifi.rebooter.Application;
 import com.kolich.unifi.rebooter.exceptions.UnifiRebooterException;
 import curacao.annotations.Component;
 import curacao.annotations.Injectable;
 import curacao.core.servlet.ServletContext;
+import curacao.jetty11.CuracaoJettyServer;
 import freemarker.cache.TemplateLookupContext;
 import freemarker.cache.TemplateLookupResult;
 import freemarker.cache.TemplateLookupStrategy;
@@ -52,7 +52,7 @@ public final class UnifiRebooterFreeMarkerConfig {
     public UnifiRebooterFreeMarkerConfig(
             final ServletContext servletContext) {
         final Resource baseResource =
-                servletContext.getAttribute(Application.CONTEXT_ATTRIBUTE_BASE_RESOURCE);
+                servletContext.getAttribute(CuracaoJettyServer.BASE_RESOURCE_CONTEXT_ATTRIBUTE);
 
         freemarkerConfig_ = new Configuration(Configuration.VERSION_2_3_30);
         freemarkerConfig_.setDefaultEncoding(StandardCharsets.UTF_8.toString());
