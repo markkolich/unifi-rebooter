@@ -16,7 +16,7 @@ I shouldn't have to do this.
 
 ## Building
 
-This project requires JDK 21 or later to build, but targets and runs on a Java 11 (or later) runtime.
+This project requires JDK 21 or later to build, and runs on a Java 21 (or later) runtime.
 
 Clone or fork the repository.
 
