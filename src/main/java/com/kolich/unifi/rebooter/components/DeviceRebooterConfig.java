@@ -68,6 +68,13 @@ public final class DeviceRebooterConfig {
         devicesToReboot_ = buildDevicesToRebootFromConfig();
     }
 
+    /**
+     * Returns an immutable list representing the list of devices to reboot.
+     */
+    public List<Device> getDevicesToReboot() {
+        return devicesToReboot_;
+    }
+
     private List<Device> buildDevicesToRebootFromConfig() {
         final ImmutableList.Builder<Device> devicesToRebootBuilder =
                 ImmutableList.builder();
@@ -114,13 +121,6 @@ public final class DeviceRebooterConfig {
         }
 
         return devicesToRebootBuilder.build();
-    }
-
-    /**
-     * Returns an immutable list representing the list of devices to reboot.
-     */
-    public List<Device> getDevicesToReboot() {
-        return devicesToReboot_;
     }
 
 }

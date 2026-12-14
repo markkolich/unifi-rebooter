@@ -44,6 +44,10 @@ public final class DeviceCommandExecutor {
 
     private static final String EXEC_CHANNEL = "exec";
 
+    // Cannot instantiate
+    private DeviceCommandExecutor() {
+    }
+
     @SuppressWarnings("try")
     public static void execute(
             final String hostname,
@@ -59,17 +63,7 @@ public final class DeviceCommandExecutor {
                 session.setConfig("StrictHostKeyChecking", "no"); // ignore key issues
                 session.connect();
 
-                final ChannelExec channel = (ChannelExec) session.openChannel(EXEC_CHANNEL);
-                try (AutoCloseable ignored1 = channel::disconnect) {
-                    channel.setOutputStream(os);
-                    channel.setCommand(command);
-                    channel.connect();
-
-                    // Wait until connected - sigh.
-                    while (channel.isConnected()) {
-                        Thread.sleep(100L);
-                    }
-                }
+                executeOnChannel(session, command, os);
             }
 
             final String stdout = StringUtils.newStringUtf8(os.toByteArray()).trim();
@@ -83,6 +77,24 @@ public final class DeviceCommandExecutor {
         } catch (final Exception e) {
             throw new UnifiRebooterException("Failed to execute command on device: "
                     + hostname, e);
+        }
+    }
+
+    @SuppressWarnings("try")
+    private static void executeOnChannel(
+            final Session session,
+            final String command,
+            final ByteArrayOutputStream os) throws Exception {
+        final ChannelExec channel = (ChannelExec) session.openChannel(EXEC_CHANNEL);
+        try (AutoCloseable ignored1 = channel::disconnect) {
+            channel.setOutputStream(os);
+            channel.setCommand(command);
+            channel.connect();
+
+            // Wait until connected - sigh.
+            while (channel.isConnected()) {
+                Thread.sleep(100L);
+            }
         }
     }
 

@@ -51,9 +51,11 @@ public final class BuildVersion {
     private static final String BUILD_PROPERTY_BRANCH = "branch";
     private static final String BUILD_PROPERTY_UNKNOWN = "unknown";
 
-    private final Properties buildProperties_ = new Properties();
+    private final Properties buildProperties_;
 
     private BuildVersion() {
+        buildProperties_ = new Properties();
+
         try {
             final URL propertiesResource = Resources.getResource(BUILD_PROPERTIES_RESOURCE);
             try (InputStream is = Resources.asByteSource(propertiesResource).openStream()) {
@@ -66,6 +68,7 @@ public final class BuildVersion {
     }
 
     private static final class LazyHolder {
+
         private static final BuildVersion INSTANCE = new BuildVersion();
     }
 
