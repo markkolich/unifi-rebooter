@@ -73,10 +73,10 @@ Once running, hit the tiny web-server at http://localhost:8080/unifi-rebooter to
 
 Leave it running and watch your devices reboot as you have configured!
 
-## Licensing
+## License
 
-Copyright (c) 2026 <a href="https://mark.koli.ch">Mark S. Kolich</a>.
+Copyright (c) 2027 <a href="https://mark.koli.ch">Mark S. Kolich</a>
 
-All code in this project is freely available for use and redistribution under the <a href="http://opensource.org/comment/991">MIT License</a>.
+All code in this project is freely available for use and redistribution under the <a href="https://opensource.org/license/mit">MIT License</a>.
 
 See <a href="https://github.com/markkolich/unifi-rebooter/blob/master/LICENSE">LICENSE</a> for details.
